@@ -3,14 +3,19 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { motion } from "framer-motion";
 import { Star, Quote } from "lucide-react";
-import { testimonials } from "../helper";
+import { HeadingText } from "@/components/shared/heading-text";
+import type { SiteContent } from "@/lib/content/schema";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Controller, Navigation, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 
-const TestimonialSection = () => {
+const TestimonialSection = ({
+  content,
+}: {
+  content: SiteContent["testimonials"];
+}) => {
   const renderStars = (rating: number) => {
     return Array.from({ length: 5 }, (_, index) => (
       <Star
@@ -40,11 +45,10 @@ const TestimonialSection = () => {
           className="text-center"
         >
           <h2 className="text-5xl font-extrabold uppercase mb-4">
-            What <span className="gradient-text10">Clients Say</span>
+            <HeadingText heading={content.heading} />
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Don&apos;t just take our word for it. Here&apos;s what our satisfied
-            clients have to say about their experience working with us.
+            {content.intro}
           </p>
         </motion.div>
 
@@ -59,7 +63,7 @@ const TestimonialSection = () => {
           loop={true}
           className="w-full h-full"
         >
-          {testimonials.map((testimonial, index) => (
+          {content.items.map((testimonial, index) => (
             <SwiperSlide key={testimonial.id}>
               <motion.div
                 key={testimonial.id}

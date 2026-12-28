@@ -16,11 +16,13 @@ import {
   X,
 } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
-import { contactInfo, contactFormFields } from "../helper";
+import { HeadingText } from "@/components/shared/heading-text";
+import type { SiteContent } from "@/lib/content/schema";
+import { contactFormFields } from "../helper";
 import { useState } from "react";
 import Link from "next/link";
 
-const ContactSection = () => {
+const ContactSection = ({ content }: { content: SiteContent["contact"] }) => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -75,15 +77,15 @@ const ContactSection = () => {
       icon: Mail,
       title: "Email Us",
       description: "Send us an email anytime",
-      value: contactInfo.email,
-      href: `mailto:${contactInfo.email}`,
+      value: content.email,
+      href: `mailto:${content.email}`,
     },
     {
       icon: FaWhatsapp,
       title: "Call Us",
       description: "Call us Anytime",
-      value: contactInfo.phone,
-      href: `https://wa.me/${contactInfo.whatsapp}`,
+      value: content.phone,
+      href: `https://wa.me/${content.phone.replace(/\D/g, "")}`,
     },
   ];
 
@@ -91,17 +93,17 @@ const ContactSection = () => {
     {
       icon: Instagram,
       label: "Instagram",
-      href: contactInfo.socialMedia.instagram,
+      href: content.instagram,
     },
     {
       icon: X,
       label: "X",
-      href: contactInfo.socialMedia.x,
+      href: content.x,
     },
     {
       icon: Linkedin,
       label: "LinkedIn",
-      href: contactInfo.socialMedia.linkedin,
+      href: content.linkedin,
     },
   ];
 
@@ -123,13 +125,11 @@ const ContactSection = () => {
           <div className="flex items-center justify-center mb-4">
             <MessageCircle className="h-8 w-8 text-brand-primary mr-3" />
             <h2 className="text-5xl font-bold uppercase">
-              <span className="gradient-text10"> Get In</span> Touch
+              <HeadingText heading={content.heading} />
             </h2>
           </div>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Ready to elevate your brand with premium ambience and meditation
-            visuals? Let&apos;s connect to discuss your goals and create
-            exceptional content that resonates with your audience.
+            {content.intro}
           </p>
         </motion.div>
 

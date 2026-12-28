@@ -6,61 +6,11 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import * as motion from "framer-motion/client";
-import {
-  Home,
-  Moon,
-  Snowflake,
-  Sparkles,
-  BarChart3,
-  ShoppingCart,
-} from "lucide-react";
+import { HeadingText } from "@/components/shared/heading-text";
+import type { SiteContent } from "@/lib/content/schema";
+import { serviceIcons } from "./service-icons";
 
-const services = [
-  {
-    key: "ambience",
-    icon: Home,
-    title: "Ambience",
-    description:
-      "High-quality cozy scenes including cabins, rooms, cafés, luxury apartments, rustic cabins, and medieval settings — all designed with fireplaces for a calming vibe. Videos can be 1–12 hours long.",
-  },
-  {
-    key: "sleep",
-    icon: Moon,
-    title: "Sleep",
-    description:
-      "Extended visuals designed to help viewers unwind, relax, and drift into restful sleep for hours at a time — perfect for deep, uninterrupted rest.",
-  },
-  {
-    key: "seasonal",
-    icon: Snowflake,
-    title: "Seasonal",
-    description:
-      "Ambience videos for every season: autumn, winter, snow, Halloween, Christmas, Thanksgiving, or any seasonal idea you have in mind. Videos can be 1–12 hours long.",
-  },
-  {
-    key: "custom",
-    icon: Sparkles,
-    title: "Custom",
-    description:
-      "Unique, themed ambience videos created exactly as you imagine. Whatever concept you have in mind, I can bring it to life in any length you need.",
-  },
-  {
-    key: "audienceGrowth",
-    icon: BarChart3,
-    title: "Audience Growth",
-    description:
-      "Guidance on growing your channel effectively — learn strategies for scheduling uploads, optimizing video length, perfect timing, SEO, and all YouTube best practices to maximize growth.",
-  },
-  {
-    key: "monetization",
-    icon: ShoppingCart,
-    title: "Monetization",
-    description:
-      "Build a passive income source with a faceless YouTube channel. I’ll help new creators set up and grow their channels to earn money while you sleep, travel, or relax — no experience required.",
-  },
-];
-
-const ServiceSection = () => {
+const ServiceSection = ({ content }: { content: SiteContent["services"] }) => {
   return (
     <motion.div
       id="services"
@@ -70,13 +20,15 @@ const ServiceSection = () => {
       <motion.div className="container mx-auto px-4 flex flex-col gap-y-10   py-10 md:py-15">
         <div>
           <h2 className="text-5xl font-extrabold uppercase text-center">
-            My <span className="gradient-text10">Services</span>
+            <HeadingText heading={content.heading} />
           </h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {services.map((service, index) => (
+          {content.items.map((service, index) => {
+            const Icon = serviceIcons[service.icon];
+            return (
             <motion.div
-              key={service.key}
+              key={service.id}
               initial={{ opacity: 0, x: index % 2 === 0 ? -20 : 20 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -86,7 +38,7 @@ const ServiceSection = () => {
                 <CardHeader className="p-2">
                   <div className="flex items-center space-x-4">
                     <div className="p-2 bg-brand-secondary/10 rounded-lg">
-                      <service.icon className="h-6 w-6 text-brand-secondary" />
+                      <Icon className="h-6 w-6 text-brand-secondary" />
                     </div>
                     <CardTitle className="text-xl text-brand-secondary font-medium uppercase">
                       {service.title}
@@ -100,7 +52,8 @@ const ServiceSection = () => {
                 </CardContent>
               </Card>
             </motion.div>
-          ))}
+            );
+          })}
         </div>
       </motion.div>
     </motion.div>

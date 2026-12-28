@@ -5,30 +5,36 @@ import ServiceSection from "@/components/home/service-section/service-section";
 import TestimonialSection from "@/components/home/testimonial-section/testimonial-section";
 import FaqSection from "@/components/home/faq-section/faq-section";
 import ContactSection from "@/components/home/contact-section/contact-section";
+import { getSiteContent } from "@/lib/content/store";
 
-export default function Home() {
+// Admin edits must show on the next page load.
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const content = await getSiteContent();
+
   return (
     <main>
       <section>
-        <HeroSection />
+        <HeroSection content={content.hero} />
       </section>
       <section>
-        <AboutSection />
+        <AboutSection content={content.about} />
       </section>
       <section>
-        <PortfolioSection />
+        <PortfolioSection content={content.portfolio} />
       </section>
       <section>
-        <ServiceSection />
+        <ServiceSection content={content.services} />
       </section>
       <section>
-        <TestimonialSection />
+        <TestimonialSection content={content.testimonials} />
       </section>
       <section>
-        <ContactSection />
+        <ContactSection content={content.contact} />
       </section>
       <section>
-        <FaqSection />
+        <FaqSection content={content.faq} />
       </section>
     </main>
   );

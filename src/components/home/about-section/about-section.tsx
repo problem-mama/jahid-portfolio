@@ -1,10 +1,10 @@
 import * as motion from "framer-motion/client";
 import Image from "next/image";
 import HeroSectionCTA from "../hero-section/hero-section-cta";
+import { HeadingText } from "@/components/shared/heading-text";
+import type { SiteContent } from "@/lib/content/schema";
 
-import { AboutSectionJobHistory } from "../helper";
-
-const AboutSection = () => {
+const AboutSection = ({ content }: { content: SiteContent["about"] }) => {
   return (
     <motion.div
       id="about"
@@ -22,7 +22,7 @@ const AboutSection = () => {
           >
             <div>
               <Image
-                src="/jahid_hasan.png"
+                src={content.photo}
                 alt="Jahid Hasan creating ambient visuals"
                 height={700}
                 width={700}
@@ -32,7 +32,7 @@ const AboutSection = () => {
           </motion.div>
           <motion.div className="flex flex-col gap-y-5">
             <motion.h2 className="text-5xl font-extrabold uppercase">
-              HI, I&apos;M <span className="gradient-text10">Jahid</span>
+              <HeadingText heading={content.heading} />
             </motion.h2>
 
             <motion.div>
@@ -43,19 +43,13 @@ const AboutSection = () => {
                 className="flex flex-col gap-y-3 mb-5"
               >
                 <motion.h4 className="text-xl text-muted-foreground max-w-xl font-medium">
-                  I&apos;m Jahid, the creator behind Jahid Visuals. I specialize
-                  in ambience and relaxation content, crafting long-form visuals
-                  featuring rain, fire, snow, autumn forests, Christmas and
-                  Halloween moods, natural scenes like rivers and beaches, and
-                  cozy fireplace settings. I help YouTube creators and
-                  businesses grow their audience through high-quality, premium,
-                  and exclusive videos.
+                  {content.bio}
                 </motion.h4>
               </motion.div>
               <motion.div>
                 <div className="my-4">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {AboutSectionJobHistory.map((item) => (
+                    {content.stats.map((item) => (
                       <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}

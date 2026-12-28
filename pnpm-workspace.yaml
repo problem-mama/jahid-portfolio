@@ -1,0 +1,2 @@
+allowBuilds:
+  sharp: false # ships prebuilt binaries, no build script needed

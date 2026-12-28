@@ -3,14 +3,15 @@
 import { Card, CardContent } from "@/components/ui/card";
 import * as motion from "framer-motion/client";
 import { ChevronDown, ChevronUp, HelpCircle } from "lucide-react";
-import { faqs } from "../helper";
+import { HeadingText } from "@/components/shared/heading-text";
+import type { SiteContent } from "@/lib/content/schema";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
-const FaqSection = () => {
-  const [openItems, setOpenItems] = useState<number[]>([]);
+const FaqSection = ({ content }: { content: SiteContent["faq"] }) => {
+  const [openItems, setOpenItems] = useState<string[]>([]);
 
-  const toggleItem = (id: number) => {
+  const toggleItem = (id: string) => {
     setOpenItems((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
     );
@@ -34,19 +35,17 @@ const FaqSection = () => {
           <div className="flex items-center justify-center mb-4">
             <HelpCircle className="h-8 w-8 text-brand-highlight mr-3" />
             <h2 className="text-5xl font-bold uppercase">
-              <span className="gradient-text10"> Frequently Asked</span>{" "}
-              Questions
+              <HeadingText heading={content.heading} />
             </h2>
           </div>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Got questions? We&apos;ve got answers. Here are the most common
-            questions about our meditation video services.
+            {content.intro}
           </p>
         </motion.div>
 
         {/* FAQ Items */}
         <div className=" w-full grid grid-cols-1 lg:grid-cols-2 gap-4">
-          {faqs.map((faq, index) => (
+          {content.items.map((faq, index) => (
             <motion.div
               key={faq.id}
               initial={{ opacity: 0, y: 20 }}

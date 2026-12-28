@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import MainLayout from "@/layouts/main-layouts";
 import { Poppins } from "next/font/google";
 import "./globals.css";
-import Script from "next/script";
 
 const poppins = Poppins({
   weight: ["300", "400", "500", "600", "700"],
@@ -67,32 +65,12 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const orgSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Jahid Visuals",
-    url: siteUrl,
-    logo: ogImage.url,
-    sameAs: [
-      "https://www.instagram.com/jahidvisuals",
-      "https://www.linkedin.com/in/jah1dhasan",
-      "https://x.com/jahidvisualss",
-    ],
-  };
-
   return (
     <html lang="en">
       <body
         className={`${poppins.variable} antialiased bg-background text-foreground`}
       >
-        <MainLayout>
-          {children}
-          <Script
-            id="organization-schema"
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
-          />
-        </MainLayout>
+        {children}
       </body>
     </html>
   );

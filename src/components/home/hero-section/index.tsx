@@ -1,7 +1,8 @@
 import * as motion from "framer-motion/client";
+import type { SiteContent } from "@/lib/content/schema";
 import HeroSectionCTA from "./hero-section-cta";
 
-const HeroSection = () => {
+const HeroSection = ({ content }: { content: SiteContent["hero"] }) => {
   return (
     <motion.div
       id="home"
@@ -12,7 +13,7 @@ const HeroSection = () => {
     >
       <video
         className="absolute inset-0 w-full h-full object-cover "
-        src="/hero_video.mp4"
+        src={content.video}
         autoPlay
         loop
         muted
@@ -29,9 +30,9 @@ const HeroSection = () => {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="text-4xl md:text-6xl lg:text-7xl font-extrabold uppercase"
           >
-            <span className="gradient-text10">GROW YOUR AUDIENCE WITH</span>
+            <span className="gradient-text10">{content.highlight}</span>
             <br />
-            <span className="text-white">PREMIUM AMBIENCE VIDEOS</span>
+            <span className="text-white">{content.title}</span>
           </motion.h1>
 
           <motion.h4
@@ -40,9 +41,7 @@ const HeroSection = () => {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="text-xl md:text-2xl text-white/90 max-w-xl font-medium"
           >
-            We help creators and wellness brands with Done-For-You ambience and
-            meditation videos that grow your audience and keep viewers coming
-            back
+            {content.subtitle}
           </motion.h4>
 
           {/* CTA */}
